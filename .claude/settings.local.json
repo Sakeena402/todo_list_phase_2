@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(sp.constitution)",
+      "Bash(git fetch --all --prune)",
+      "Bash(pwsh -File \".specify/scripts/powershell/create-new-feature.ps1\" -Json -ShortName \"backend-database-todo\" -Number 1 \"Project: Phase II – Spec 1: Backend & Database for Full-Stack Todo App\n\nTarget audience: Developers building the FastAPI backend for a multi-user todo web application\n\nFocus: Correct, secure, and maintainable backend architecture with persistent storage\n\nSuccess criteria:\n- FastAPI backend implements all REST API endpoints:\n    - GET /api/{user_id}/tasks\n    - POST /api/{user_id}/tasks\n    - GET /api/{user_id}/tasks/{id}\n    - PUT /api/{user_id}/tasks/{id}\n    - DELETE /api/{user_id}/tasks/{id}\n    - PATCH /api/{user_id}/tasks/{id}/complete\n- Database schema \\(Neon PostgreSQL\\) supports multi-user task storage, ownership, constraints, and migrations\n- JWT authentication middleware correctly enforces ownership and security\n- Data validation and error handling are consistent and robust\n- All backend functionality is spec-driven via Claude Code + Spec-Kit Plus\n\nConstraints:\n- Backend must use FastAPI and SQLModel\n- Neon PostgreSQL is the persistent storage; schema changes via migrations only\n- JWT tokens must be signed using shared secret via BETTER_AUTH_SECRET environment variable\n- Only authenticated users may access API endpoints\n- Requests without valid tokens must return 401 Unauthorized\n- Only user-owned tasks are returned or modified\")",
+      "Bash(pip install -r requirements.txt)",
+      "Bash(pip install fastapi==0.104.1 sqlmodel==0.0.16 pydantic==2.5.0 pydantic-settings==2.1.0 uvicorn==0.24.0 pyjwt==2.8.0 bcrypt==4.0.1 alembic==1.13.1 sqlalchemy==2.0.23 python-multipart==0.0.6 python-dotenv==1.0.0 pytest==7.4.3 httpx==0.25.2)",
+      "Bash(pip install sqlmodel==0.0.16 alembic==1.13.1 sqlalchemy==2.0.23 python-multipart==0.0.6 bcrypt==4.0.1)",
+      "Bash(pip install asyncpg==0.29.0)",
+      "Bash(pip install sqlalchemy==1.4.41)",
+      "Bash(pip install sqlmodel==0.0.8)",
+      "Bash(python populate_db.py)",
+      "Bash(pip install psycopg2-binary)",
+      "Bash(npm install)",
+      "Bash(npm install --legacy-peer-deps)",
+      "Bash(npm run dev)",
+      "Bash(timeout 10 npm run dev)",
+      "Bash(npx kill-port 3000 3001)",
+      "Bash(npx kill-port 3000 3001 3002)",
+      "Bash(timeout 15s npm run dev)"
+    ]
+  }
+}

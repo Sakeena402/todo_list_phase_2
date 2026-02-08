@@ -1,55 +1,67 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: N/A → 1.0.0
+- Modified principles: N/A (new constitution)
+- Added sections: All principles and sections added
+- Removed sections: None
+- Templates requiring updates: N/A
+- Follow-up TODOs: None
+-->
+
+# Phase II – Full-Stack Todo Web Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Accuracy
+All 5 basic features (Add, Delete, Update, View, Mark Complete) must function correctly in a multi-user web environment. Each feature must be implemented with precise functionality matching user expectations and behave consistently across all users.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Clarity
+Frontend and backend code should follow clean code principles, modular design, and consistent TypeScript/Python conventions. All code must be well-structured, readable, and maintainable with clear separation of concerns between components.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Reproducibility (NON-NEGOTIABLE)
+Each API endpoint, JWT authentication, and database operation must behave consistently for all users. Every system interaction must produce predictable outcomes regardless of timing, user identity, or environmental factors.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Security
+Authentication flows must enforce user isolation, token validation, and stateless security using JWT. Only authenticated users may access API endpoints; requests without valid tokens must return 401 Unauthorized. Only user-owned tasks are returned or modified.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Rigor
+All development must be strictly spec-driven using Claude Code + Spec-Kit Plus; no manual coding allowed. All implementations must be generated from formal specifications with proper validation and testing procedures.
 
-### [PRINCIPLE_6_NAME]
+### VI. Technology Compliance
 
+All implementations must strictly adhere to the designated technology stack: Frontend with Next.js 16+ App Router in TypeScript, Backend with FastAPI (Python) and SQLModel ORM, Database with Neon Serverless PostgreSQL, and Authentication with Better Auth using JWT integration.
 
-[PRINCIPLE__DESCRIPTION]
+## Additional Standards and Constraints
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Technology Stack Requirements
+- Frontend: Next.js 16+ with App Router, TypeScript
+- Backend: FastAPI (Python) with SQLModel ORM
+- Database: Neon Serverless PostgreSQL
+- Auth: Better Auth with JWT integration
+- Spec-driven development: All implementations generated from specifications
+- API endpoints must follow RESTful conventions and enforce ownership via JWT
+- Data validation and error handling must be consistent across frontend and backend
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Security and Data Isolation
+- Persistent storage must use Neon PostgreSQL
+- Frontend and backend are separate services communicating via REST APIs
+- JWT tokens must be signed using a shared secret set via environment variable `BETTER_AUTH_SECRET`
+- Only authenticated users may access API endpoints
+- Requests without valid tokens must return 401 Unauthorized
+- Only user-owned tasks are returned or modified
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Spec-Driven Development Process
+1. All implementations must be generated from formal specifications using Claude Code + Spec-Kit Plus
+2. Specifications must be comprehensive and cover all functional requirements
+3. Implementation must strictly follow the generated tasks from specifications
+4. No manual coding is allowed outside of the spec-driven process
+5. All changes must be validated against the original requirements
+6. Proper testing and validation must be incorporated at each stage
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+All development activities must comply with these constitutional principles. Deviations require formal amendment procedures with proper justification and approval. Code reviews must verify compliance with all principles, particularly the requirement for spec-driven development with Claude Code + Spec-Kit Plus. Any implementation that bypasses the spec-driven approach is non-compliant.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-11 | **Last Amended**: 2026-01-11

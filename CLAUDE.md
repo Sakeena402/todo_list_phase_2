@@ -208,3 +208,47 @@ Wait for consent; never auto-create ADRs. Group related decisions (stacks, authe
 
 ## Code Standards
 See `.specify/memory/constitution.md` for code quality, testing, performance, security, and architecture principles.
+
+## Project-Specific Development Guidelines
+
+### Agent Usage for Todo Full-Stack Web Application
+
+This project follows a specialized agent-based development approach:
+
+- **Authentication**: Use Auth Agent for all user authentication and authorization functionality (Better Auth integration, JWT token handling)
+- **Frontend Development**: Use Frontend Agent for Next.js 16+ App Router development, responsive UI components, and frontend logic
+- **Database Operations**: Use DB Agent for Neon Serverless PostgreSQL database design, schema management, and data operations
+- **Backend Development**: Use Backend Agent for FastAPI RESTful API endpoint creation, business logic, and SQLModel ORM integration
+
+### Technology Stack
+
+**Layer** | **Technology**
+--- | ---
+**Frontend** | Next.js 16+ (App Router)
+**Backend** | Python FastAPI
+**ORM** | SQLModel
+**Database** | Neon Serverless PostgreSQL
+**Spec-Driven Development** | Claude Code + Spec-Kit Plus
+**Authentication** | Better Auth with JWT Tokens
+
+### Authentication Architecture
+
+The application uses Better Auth for frontend authentication with JWT token-based communication to the FastAPI backend:
+
+1. **Frontend Authentication Flow**:
+   - User logs in on Frontend → Better Auth creates session and issues JWT token
+   - Frontend makes API calls with `Authorization: Bearer <token>` header
+
+2. **Backend Verification Flow**:
+   - Backend receives request → Extracts token from Authorization header
+   - Backend verifies JWT signature using shared secret
+   - Backend decodes token to get user ID, email, etc. and processes request
+
+### Development Workflow
+
+1. **Spec-Driven Development**: Write comprehensive specifications first
+2. **Architectural Planning**: Generate detailed architectural plans
+3. **Task Breakdown**: Create testable, dependency-ordered tasks
+4. **Agent-Based Implementation**: Use specialized agents for each layer
+5. **Testing & Validation**: Ensure all acceptance criteria are met
+6. **Documentation**: Create PHRs and ADRs for significant decisions
